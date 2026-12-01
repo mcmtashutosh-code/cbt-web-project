@@ -15,7 +15,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mbS6INWgGvIX8j1pw1fhwZP156/nXyFnojOSeMowt5U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9DgYLIk3m2g329sxwKMjfsZJtni4aeuUAP0UnTk3Ie8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Online Examination Portal</title>
 <link rel="manifest" href="manifest.json">
@@ -120,6 +120,30 @@
   .tkr .tk-x{flex:none; background:transparent; border:0; color:#fff; font-size:16px; cursor:pointer; padding:0 2px; opacity:.85;}
   @keyframes tkmove{from{transform:translateX(0);} to{transform:translateX(-100%);}}
   @media (prefers-reduced-motion: reduce){ .tkr .tk-tx{animation:none; padding-left:0;} .tkr .tk-vp{white-space:normal; -webkit-mask-image:none; mask-image:none;} }
+  .ta-sub{border:1px solid var(--line-soft); border-radius:12px; margin-bottom:8px; background:var(--field); overflow:hidden;}
+  .ta-sub > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:10px 12px;}
+  .ta-sub > summary::-webkit-details-marker{display:none;}
+  .ta-sub[open] > summary .ta-chev{transform:rotate(180deg);}
+  .ta-chev{font-size:16px; color:var(--text-dim); transition:transform .15s;}
+  .ta-row{flex:1; min-width:0;}
+  .ta-name{font-weight:700; font-size:14px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+  .ta-meta{font-size:12px; color:var(--text-dim); margin:3px 0 5px;}
+  .ta-chip{font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; color:var(--c); border:1px solid var(--c); background:color-mix(in srgb, var(--c) 14%, transparent);}
+  .ta-wk{font-size:10.5px; color:#ff8a7d; font-weight:600;}
+  .ta-bar{position:relative; display:block; height:7px; border-radius:6px; background:rgba(127,140,154,.25);}
+  .ta-bar i{position:absolute; left:0; top:0; bottom:0; border-radius:6px;}
+  .ta-bar b{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--text); opacity:.75;}
+  .ta-topics{padding:4px 12px 10px; border-top:1px solid var(--line-soft);}
+  .ta-topic{padding:9px 0; border-bottom:1px dashed var(--line-soft); position:relative;}
+  .ta-topic:last-child{border-bottom:0;}
+  .ta-topic .ta-name{font-size:13px; font-weight:600; padding-right:92px;}
+  .ta-prac{position:absolute; right:0; top:7px; width:auto !important; padding:4px 10px !important; font-size:12px !important; margin:0 !important;}
+  .ta-tr{font-size:12px;}
+  .ta-focusbox{border:1px solid rgba(231,76,60,.45); background:rgba(231,76,60,.08); border-radius:12px; padding:9px 12px; margin-bottom:10px;}
+  .ta-focus-h{font-size:12.5px; font-weight:700; margin-bottom:6px;}
+  .ta-focus{display:inline-block; font-size:12px; margin:0 6px 4px 0; padding:3px 8px; border-radius:8px; background:var(--card); border:1px solid var(--line-soft);}
+  .ta-legend{font-size:11px; color:var(--text-dim); margin-top:8px; line-height:1.5;}
+  .ta-empty{font-size:13px; color:var(--text-dim); padding:6px 0;}
   .mr-card{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:14px 16px; margin-bottom:12px;}
   .mr-h{font-size:15px; font-weight:700; margin-bottom:8px;} .mr-sub{font-size:12px; color:var(--text-dim); font-weight:400; margin-left:6px;}
   .mr-kpis{display:grid; grid-template-columns:repeat(5, 1fr); gap:8px;}
@@ -1547,10 +1571,10 @@ function showTestIdStrip(on){
    When a new file is uploaded, students see "Update available" — but ONLY on
    safe screens (sign-in, home, reports, profile …). Never during a live exam,
    practice, mock test, challenge or on a result screen; the update waits. */
-const APP_VERSION = '2026-11-19.1';
+const APP_VERSION = '2026-12-01.1';
 /* What's new: shown in the update banner, and once after the app updates. Newest first, keep a few.
    Add an entry here with every new APP_VERSION. */
-const APP_NOTES = /*NOTES*/[{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Challenge leaderboard: if you are not in the overall top 10, your own rank, name and points now show in a highlighted strip below it."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.3", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Previous challenge solutions show how long they stay available: 24 hours after the challenge closes, or until the next challenge closes."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Challenge leaderboard: when your institute starts a new season or a fresh day, the leaderboard shows from when points are counted."]},{"v": "2026-11-07.5", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra (fire sparks and flaming arrows) and New Year (confetti and fireworks) added."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival tap effect now works on every button, card and link, and keeps working after you close the greeting (never during a test or practice)."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["During festivals, buttons now burst into crackers or colours when tapped (never during a test or practice)."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings: crackers on Diwali and colours on Holi when your platform turns them on (never during tests or practice). Tap \u2715 to stop."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Deleting your account is now done in 3 safe steps: your password, an OTP sent to your email, then typing DELETE."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["Deleting your account now needs an OTP sent to your email, then typing DELETE, for your safety."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["You can now delete your own account from My profile."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of every screen."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the app is updated."]}, {"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["Practice and mock tests open faster and use much less mobile data.", "Security update: stronger protection for your account and the app."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Daily challenge: your institute may set minus marking for a wrong answer. It is shown before you accept a challenge. Not answering never costs points."]}]/*END*/;
+const APP_NOTES = /*NOTES*/[{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["My report: new Topic analysis. See each subject, tap it to see the topics you attempted, marked Strong, Average or Weak, with your institute's average and a Practice button for each topic."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Challenge leaderboard: if you are not in the overall top 10, your own rank, name and points now show in a highlighted strip below it."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.3", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Previous challenge solutions show how long they stay available: 24 hours after the challenge closes, or until the next challenge closes."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Challenge leaderboard: when your institute starts a new season or a fresh day, the leaderboard shows from when points are counted."]},{"v": "2026-11-07.5", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra (fire sparks and flaming arrows) and New Year (confetti and fireworks) added."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival tap effect now works on every button, card and link, and keeps working after you close the greeting (never during a test or practice)."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["During festivals, buttons now burst into crackers or colours when tapped (never during a test or practice)."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings: crackers on Diwali and colours on Holi when your platform turns them on (never during tests or practice). Tap \u2715 to stop."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Deleting your account is now done in 3 safe steps: your password, an OTP sent to your email, then typing DELETE."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["Deleting your account now needs an OTP sent to your email, then typing DELETE, for your safety."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["You can now delete your own account from My profile."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of every screen."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the app is updated."]}, {"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["Practice and mock tests open faster and use much less mobile data.", "Security update: stronger protection for your account and the app."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Daily challenge: your institute may set minus marking for a wrong answer. It is shown before you accept a challenge. Not answering never costs points."]}]/*END*/;
 const WN_KEY = 'dy_seen_version_student';
 let updNewNotes = [];
 function wnParse(text){
@@ -5275,6 +5299,9 @@ function mrRender(){
         ${mrRank(R.practice, 'Practice', `after ${rules.practice_min || 50} questions`)}${mrRank(R.challenge, 'Daily challenge', 'after your first points')}</div>
       <div class="mr-note">Only your own rank is shown. Other students' names and marks are private.</div></div>
 
+    <div class="mr-card"><div class="mr-h">🎯 Topic analysis <span class="mr-sub">tap a subject to see its topics</span></div>
+      <div id="ta-out"><p style="color:var(--text-dim);">Loading…</p></div></div>
+
     <div class="mr-card"><div class="mr-h">📝 Live tests <span class="mr-sub">${L.count || 0} taken · ${L.passed || 0} passed · best ${mrPct(L.best_pct)}</span></div>
       ${r.live_hidden ? `<div class="mr-note" style="margin:0 0 6px;">⏳ ${r.live_hidden} result${r.live_hidden === 1 ? ' is' : 's are'} not released yet and ${r.live_hidden === 1 ? 'is' : 'are'} not included here. Your institute will share ${r.live_hidden === 1 ? 'it' : 'them'}.</div>` : ''}
       ${(L.rows || []).length ? mrTable(['Exam', 'Date', 'Marks', 'Correct', 'Score', 'Result'], L.rows.map(x =>
@@ -5303,7 +5330,63 @@ function mrRender(){
 
     <button class="btn btn-ghost" id="mr-print" type="button" style="margin-top:10px;">🖨 Print / save my report card</button>`;
   document.getElementById('mr-print').addEventListener('click', mrPrint);
+  taLoad();
 }
+/* ---------------- TOPIC ANALYSIS: subject → the topics attempted (strong / average / weak) ---------------- */
+const TA_LABEL = { strong: ['Strong', '#16a085'], average: ['Average', '#d4a000'], weak: ['Weak', '#e74c3c'], na: ['Not enough data', '#7f8c9a'] };
+const taEsc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const taPct = v => v == null ? '—' : (Math.round(Number(v) * 10) / 10) + '%';
+const taChip = l => { const x = TA_LABEL[l] || TA_LABEL.na; return `<span class="ta-chip" style="--c:${x[1]}">${x[0]}</span>`; };
+const taBar = (v, inst) => {
+  const w = Math.max(0, Math.min(100, Number(v) || 0));
+  const m = inst == null ? '' : `<b style="left:${Math.max(0, Math.min(100, Number(inst)))}%" title="Institute average"></b>`;
+  return `<span class="ta-bar"><i style="width:${w}%; background:${w >= 75 ? '#16a085' : w >= 50 ? '#d4a000' : '#e74c3c'}"></i>${m}</span>`;
+};
+const TA_TREND = { up: '<span class="ta-tr" style="color:#16a085" title="Better in the last 30 days">▲</span>',
+                   down: '<span class="ta-tr" style="color:#e74c3c" title="Lower in the last 30 days">▼</span>',
+                   same: '<span class="ta-tr" title="About the same in the last 30 days">▬</span>' };
+const TA_LEGEND = '<div class="ta-legend">🟢 Strong 75%+ · 🟡 Average 50–74% · 🔴 Weak below 50% · ⚪ a label needs at least 10 questions in that topic. '
+  + 'The thin line on a bar is the institute average. ▲▼ compares the last 30 days with earlier.</div>';
+// one student's report; practice = true adds a "Practice" button on each topic
+function taHtml(r, practice){
+  const subs = (r && r.subjects) || [];
+  if (!subs.length) return '<div class="ta-empty">No attempts yet. Practice, mock tests, daily challenges and live tests will show here subject by subject.</div>';
+  const weak = (r.weakest || []).map(w => `<span class="ta-focus">${taEsc(w.subject)} → <b>${taEsc(w.topic)}</b> ${taPct(w.accuracy)}</span>`).join('');
+  return (weak ? `<div class="ta-focusbox"><div class="ta-focus-h">🔴 Focus on these first</div>${weak}</div>` : '')
+    + subs.map(s => `<details class="ta-sub">
+      <summary>
+        <div class="ta-row">
+          <div class="ta-name">${taEsc(s.subject)} ${taChip(s.label)}${s.weak_topics ? `<span class="ta-wk">${s.weak_topics} weak topic${s.weak_topics === 1 ? '' : 's'}</span>` : ''}</div>
+          <div class="ta-meta">${s.correct}/${s.attempted} correct · <b>${taPct(s.accuracy)}</b> · institute ${taPct(s.inst_avg)} · ${s.topics.length} topic${s.topics.length === 1 ? '' : 's'}</div>
+          ${taBar(s.accuracy, s.inst_avg)}
+        </div><span class="ta-chev">▾</span>
+      </summary>
+      <div class="ta-topics">${s.topics.map(t => `<div class="ta-topic">
+        <div class="ta-name">${taEsc(t.topic)} ${taChip(t.label)} ${t.trend ? TA_TREND[t.trend] || '' : ''}</div>
+        <div class="ta-meta">${t.correct}/${t.attempted} correct · <b>${taPct(t.accuracy)}</b> · institute ${taPct(t.inst_avg)}</div>
+        ${taBar(t.accuracy, t.inst_avg)}
+        ${practice ? `<button type="button" class="btn btn-ghost ta-prac" data-s="${taEsc(s.subject)}" data-t="${taEsc(t.topic)}">📚 Practice</button>` : ''}
+      </div>`).join('')}</div>
+    </details>`).join('') + TA_LEGEND;
+}
+
+async function taLoad(){
+  const el = document.getElementById('ta-out'); if (!el) return;
+  try{
+    const r = await rpc('student_topic_report', { p_mobile: session.mobile, p_password: session.password });
+    el.innerHTML = (r && r.ok) ? taHtml(r, true) : '<div class="ta-empty">Topic analysis is not available yet.</div>';
+  }catch(_e){ el.innerHTML = '<div class="ta-empty">Unable to load the topic analysis.</div>'; }
+}
+// "Practice" on a topic: open practice with that subject and topic already chosen
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.ta-prac'); if (!b) return;
+  const sub = b.dataset.s, top = b.dataset.t;
+  showView('view-prac-setup');
+  await loadPracticeSetup();
+  if (!(subjectsData[sub] && subjectsData[sub][top])){ toast(`No practice questions for ${sub} → ${top} yet.`, 'err'); return; }
+  const ss = document.getElementById('sel-subject'); ss.value = sub; ss.dispatchEvent(new Event('change'));
+  const ts = document.getElementById('sel-topic'); ts.value = top; ts.dispatchEvent(new Event('change'));
+});
 function mrPrint(){
   const r = myRep, s = r.student || {}, L = r.live || {}, M = r.mock || {}, Q = r.pyq || {}, P = r.practice || {}, C = r.challenge || {}, R = r.ranks || {};
   const t = (h, rows) => `<table><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${rows.join('')}</table>`;
