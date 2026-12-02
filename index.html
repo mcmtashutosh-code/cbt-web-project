@@ -15,7 +15,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tEf1lNCcwhbyjgGEHn3dVL1a9LzTZ+tDwWHEiw4Z9+o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IL2QkBawkMbPLfvJ3oRsNBbT7dyDVnyBhnivPijQ2xM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://iyzujwixwfydmkzmhrxo.supabase.co; media-src 'self' blob: https:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Online Examination Portal</title>
 <link rel="manifest" href="manifest.json">
@@ -170,6 +170,30 @@
   .sa-code-row input{flex:1; font-size:20px; letter-spacing:.2em; text-align:center;}
   .sa-code-row .btn{width:auto; padding:0 18px;}
   .sa-msg{font-size:13px; min-height:18px; margin-top:8px;} .sa-msg.ok{color:#16a085; font-weight:700;} .sa-msg.err{color:#ff8a7d;}
+  #poll-gate{position:fixed; inset:0; z-index:8990; background:rgba(5,15,25,.92); display:none; align-items:flex-start; justify-content:center; padding:18px 12px; overflow:auto;}
+  .sp-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; width:100%; max-width:520px; margin:auto 0; box-shadow:0 12px 40px rgba(0,0,0,.4);}
+  .sp-kick{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent);}
+  .sp-title{font-size:18px; font-weight:800; margin:2px 0 4px;}
+  .sp-desc{font-size:13px; color:var(--text-dim);}
+  .sp-anon{font-size:12px; color:var(--accent); margin-top:6px;}
+  .sp-q{margin:14px 0;} .sp-qt{font-weight:700; font-size:14px; margin-bottom:6px;} .sp-qt small{font-weight:500; color:var(--text-dim);}
+  .sp-o{display:flex; gap:10px; align-items:center; border:1px solid var(--line-soft); border-radius:10px; padding:10px 12px; margin:6px 0; font-size:14px; background:var(--field); cursor:pointer;}
+  .sp-o input{width:auto; margin:0; accent-color:var(--accent);}
+  .sp-o.on{border-color:var(--accent); background:rgba(22,160,133,.12);}
+  .sp-stars{display:flex; gap:6px; align-items:center;}
+  .sp-stars button{width:auto !important; margin:0 !important; padding:0 2px !important; background:none !important; border:none !important; font-size:32px; line-height:1; color:var(--line); cursor:pointer;}
+  .sp-stars button.on{color:#f1c40f;}
+  .sp-stars span{font-size:12px; color:var(--text-dim); margin-left:6px;}
+  .sp-q textarea{width:100%; min-height:70px; box-sizing:border-box;}
+  .sp-err{color:#ff8a7d; font-size:13px; min-height:18px; margin:6px 0;}
+  .sp-foot{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .sp-foot .sp-out{margin-left:auto; font-size:12px; color:var(--text-dim); background:none; border:none; text-decoration:underline; cursor:pointer; width:auto; padding:4px;}
+  .sp-bar{display:grid; grid-template-columns:minmax(90px, 36%) 1fr 64px; gap:8px; align-items:center; font-size:12.5px; margin:6px 0;}
+  .sp-bar .tr{height:14px; border-radius:6px; background:var(--field); overflow:hidden;}
+  .sp-bar .tr > i{display:block; height:100%; border-radius:6px; background:var(--accent);}
+  .sp-bar .v{text-align:right; color:var(--text-dim);}
+  .sp-bar.mine .lb{font-weight:700; color:var(--accent);}
+  .sp-avg{font-size:24px; font-weight:800; color:#d4a000;} .sp-avg small{font-size:12px; color:var(--text-dim); font-weight:600;}
   .mr-card{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:14px 16px; margin-bottom:12px;}
   .mr-h{font-size:15px; font-weight:700; margin-bottom:8px;} .mr-sub{font-size:12px; color:var(--text-dim); font-weight:400; margin-left:6px;}
   .mr-kpis{display:grid; grid-template-columns:repeat(5, 1fr); gap:8px;}
@@ -686,6 +710,11 @@
     <div class="footer"><span class="lock">Powered by <b>Dhyeodaya</b></span> · तैयारी से सफलता तक<br>© 2026 Ashutosh Kumar Dubey (Dhyeodaya) · All rights reserved · <a href="https://dhyeodaya.in/privacy.html" target="_blank" rel="noopener" style="color:inherit;">Privacy Policy</a></div>
   </div>
   <!-- ============ HOME MENU ============ -->
+  <div class="view" id="view-poll-results">
+    <div class="section-title">Poll results</div>
+    <div class="section-sub">Totals for your class. Nobody's name or individual answer is shown.</div>
+    <div id="spr-list"></div>
+  </div>
   <div class="view" id="view-attendance">
     <div class="section-title">My attendance</div>
     <div class="section-sub">Only you can see this.</div>
@@ -750,6 +779,10 @@
       <div class="menu-card" id="menu-ca">
         <div class="mi">📰</div>
         <div><div class="mt">Current affairs<span class="beta">Beta</span></div><div class="ms">Daily quiz, monthly and yearly tests</div></div>
+      </div>
+      <div class="menu-card" id="menu-poll-results" style="display:none;">
+        <div class="mi">📊</div>
+        <div><div class="mt">Poll results</div><div class="ms">See how your class answered the latest polls</div></div>
       </div>
       <div class="menu-card" id="menu-attendance" style="display:none;">
         <div class="mi">🗓</div>
@@ -1374,6 +1407,7 @@
 <div id="toast"></div>
 
 <!-- Full-screen milestone celebration (for the achieving student) -->
+<div id="poll-gate" role="dialog" aria-modal="true"><div class="sp-card" id="sp-card"></div></div>
 <div id="email-gate" style="display:none; position:fixed; inset:0; z-index:9000; background:rgba(5,15,25,0.92); align-items:center; justify-content:center; padding:20px;">
   <div class="popup-card" style="max-width:420px; width:100%; padding:22px;">
     <div class="section-title" style="font-size:18px;">Add your email address</div>
@@ -1620,10 +1654,10 @@ function showTestIdStrip(on){
    When a new file is uploaded, students see "Update available" — but ONLY on
    safe screens (sign-in, home, reports, profile …). Never during a live exam,
    practice, mock test, challenge or on a result screen; the update waits. */
-const APP_VERSION = '2026-12-02.3';
+const APP_VERSION = '2026-12-02.4';
 /* What's new: shown in the update banner, and once after the app updates. Newest first, keep a few.
    Add an entry here with every new APP_VERSION. */
-const APP_NOTES = /*NOTES*/[{"v": "2026-12-02.3", "date": "2 Dec 2026", "items": ["My attendance: the top button now says ← Home and takes you back, instead of logging you out."]},{"v": "2026-12-02.2", "date": "2 Dec 2026", "items": ["New 🗓 My attendance (when your institute uses it): see your attendance %, every class you were marked for, and mark yourself present by scanning the QR or typing the code shown in class."]},{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["Light mode (☀️) now uses a soft sepia paper colour instead of bright white, easier on the eyes. Dark mode is unchanged."]},{"v": "2026-12-01.4", "date": "1 Dec 2026", "items": ["My report: every section now shows only its heading. Tap a heading to open that section."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["My report: new Topic analysis. See each subject, tap it to see the topics you attempted, marked Strong, Average or Weak, with your institute's average and a Practice button for each topic."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Challenge leaderboard: if you are not in the overall top 10, your own rank, name and points now show in a highlighted strip below it."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.3", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Previous challenge solutions show how long they stay available: 24 hours after the challenge closes, or until the next challenge closes."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Challenge leaderboard: when your institute starts a new season or a fresh day, the leaderboard shows from when points are counted."]},{"v": "2026-11-07.5", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra (fire sparks and flaming arrows) and New Year (confetti and fireworks) added."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival tap effect now works on every button, card and link, and keeps working after you close the greeting (never during a test or practice)."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["During festivals, buttons now burst into crackers or colours when tapped (never during a test or practice)."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings: crackers on Diwali and colours on Holi when your platform turns them on (never during tests or practice). Tap \u2715 to stop."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Deleting your account is now done in 3 safe steps: your password, an OTP sent to your email, then typing DELETE."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["Deleting your account now needs an OTP sent to your email, then typing DELETE, for your safety."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["You can now delete your own account from My profile."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of every screen."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the app is updated."]}, {"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["Practice and mock tests open faster and use much less mobile data.", "Security update: stronger protection for your account and the app."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Daily challenge: your institute may set minus marking for a wrong answer. It is shown before you accept a challenge. Not answering never costs points."]}]/*END*/;
+const APP_NOTES = /*NOTES*/[{"v": "2026-12-02.4", "date": "2 Dec 2026", "items": ["Polls: when your institute runs a poll (for example, class feedback) it appears when you open the app. Anonymous polls never show your name with your answer. When your teacher shares a result, see the class totals under 📊 Poll results."]},{"v": "2026-12-02.3", "date": "2 Dec 2026", "items": ["My attendance: the top button now says ← Home and takes you back, instead of logging you out."]},{"v": "2026-12-02.2", "date": "2 Dec 2026", "items": ["New 🗓 My attendance (when your institute uses it): see your attendance %, every class you were marked for, and mark yourself present by scanning the QR or typing the code shown in class."]},{"v": "2026-12-02.1", "date": "2 Dec 2026", "items": ["Light mode (☀️) now uses a soft sepia paper colour instead of bright white, easier on the eyes. Dark mode is unchanged."]},{"v": "2026-12-01.4", "date": "1 Dec 2026", "items": ["My report: every section now shows only its heading. Tap a heading to open that section."]},{"v": "2026-12-01.3", "date": "1 Dec 2026", "items": ["Topic analysis stays closed until you tap it, and only one subject opens at a time."]},{"v": "2026-12-01.2", "date": "1 Dec 2026", "items": ["Topic analysis shows a clear message if it cannot load."]},{"v": "2026-12-01.1", "date": "1 Dec 2026", "items": ["My report: new Topic analysis. See each subject, tap it to see the topics you attempted, marked Strong, Average or Weak, with your institute's average and a Practice button for each topic."]},{"v": "2026-11-19.1", "date": "19 Nov 2026", "items": ["Challenge leaderboard: if you are not in the overall top 10, your own rank, name and points now show in a highlighted strip below it."]},{"v": "2026-11-12.5", "date": "12 Nov 2026", "items": ["Chhath effect: the soop has been removed; the rising sun and floating diyas stay."]},{"v": "2026-11-12.4", "date": "12 Nov 2026", "items": ["Chhath effect: the sun now rises from the water, getting smaller as it climbs and fading at the top; diyas float along with the water."]},{"v": "2026-11-12.3", "date": "12 Nov 2026", "items": ["Festival effect for Chhath Puja: the rising sun over the ghat, sunlight on the water and floating diyas; a small burst of sun rays on every tap."]},{"v": "2026-11-12.2", "date": "12 Nov 2026", "items": ["Previous challenge solutions show how long they stay available: 24 hours after the challenge closes, or until the next challenge closes."]},{"v": "2026-11-12.1", "date": "12 Nov 2026", "items": ["Challenge leaderboard: when your institute starts a new season or a fresh day, the leaderboard shows from when points are counted."]},{"v": "2026-11-07.5", "date": "7 Nov 2026", "items": ["Dussehra effect: a bow in the corner now draws back and shoots burning arrows."]},{"v": "2026-11-07.4", "date": "7 Nov 2026", "items": ["Festival effects for Dussehra (fire sparks and flaming arrows) and New Year (confetti and fireworks) added."]},{"v": "2026-11-07.3", "date": "7 Nov 2026", "items": ["Festival tap effect now works on every button, card and link, and keeps working after you close the greeting (never during a test or practice)."]},{"v": "2026-11-07.2", "date": "7 Nov 2026", "items": ["During festivals, buttons now burst into crackers or colours when tapped (never during a test or practice)."]},{"v": "2026-11-07.1", "date": "7 Nov 2026", "items": ["Festival greetings: crackers on Diwali and colours on Holi when your platform turns them on (never during tests or practice). Tap \u2715 to stop."]},{"v": "2026-11-06.7", "date": "6 Nov 2026", "items": ["Deleting your account is now done in 3 safe steps: your password, an OTP sent to your email, then typing DELETE."]},{"v": "2026-11-06.6", "date": "6 Nov 2026", "items": ["Deleting your account now needs an OTP sent to your email, then typing DELETE, for your safety."]},{"v": "2026-11-06.5", "date": "6 Nov 2026", "items": ["You can now delete your own account from My profile."]},{"v": "2026-11-06.4", "date": "6 Nov 2026", "items": ["Privacy Policy link added at the bottom of every screen."]},{"v": "2026-11-06.3", "date": "6 Nov 2026", "items": ["You will now see what is new whenever the app is updated."]}, {"v": "2026-11-06.2", "date": "6 Nov 2026", "items": ["Practice and mock tests open faster and use much less mobile data.", "Security update: stronger protection for your account and the app."]}, {"v": "2026-11-03.1", "date": "3 Nov 2026", "items": ["Daily challenge: your institute may set minus marking for a wrong answer. It is shown before you accept a challenge. Not answering never costs points."]}]/*END*/;
 const WN_KEY = 'dy_seen_version_student';
 let updNewNotes = [];
 function wnParse(text){
@@ -1734,12 +1768,13 @@ function showView(id){
 
   updateTopBack(id);
   currentViewId = id;
+  if (window.SP_SAFE){ if (!SP_SAFE.has(id)) spHide(); else if (id === 'view-home') spCheck(false); }
   renderPausedCards();
   document.getElementById('btn-refresh').style.display = (session && REFRESHABLE_VIEWS[id]) ? 'inline-flex' : 'none';
   window.scrollTo(0,0);
 }
 
-const HOME_ADJACENT = new Set(['view-ca','view-pyq','view-my-report','view-exam-history','view-feedback','view-prac-setup','view-ch-list','view-exam-briefing','view-password','view-messages','view-profile','view-mock-setup','view-mock-history','view-mock-review','view-mock-result','view-attendance']);
+const HOME_ADJACENT = new Set(['view-ca','view-pyq','view-my-report','view-exam-history','view-feedback','view-prac-setup','view-ch-list','view-exam-briefing','view-password','view-messages','view-profile','view-mock-setup','view-mock-history','view-mock-review','view-mock-result','view-attendance','view-poll-results']);
 
 /* ---------------- REGISTER ---------------- */
 document.getElementById('link-go-register').addEventListener('click', (e) => {
@@ -1902,6 +1937,7 @@ document.getElementById('btn-del-acc').addEventListener('click', async () => {
 });
 
 function doLogout(){
+  spStop();
   waJoinAt = 0; document.getElementById('wa-row').style.display = 'none';
   Object.values(chTimers).forEach(t => t.intervalId && clearInterval(t.intervalId));
   chTimers = {};
@@ -1974,6 +2010,7 @@ async function doLogin(){
     document.getElementById('who-mini-name').textContent = session.name;
     showView('view-home');
     saCheckMenu();
+    spCheck(true);
     refreshInboxBadge();
     startInboxPolling();
     checkMilestonesOnLogin();
@@ -5317,6 +5354,121 @@ function mrRank(x, label, rule){
   const medal = x.rank === 1 ? '🥇 ' : x.rank === 2 ? '🥈 ' : x.rank === 3 ? '🥉 ' : '';
   return `<div class="mr-rank"><span>${label}</span><b>${medal}#${x.rank}</b><small>of ${x.of} student${x.of === 1 ? '' : 's'}</small></div>`;
 }
+
+/* ---------------- POLLS (asked when the institute runs one; never during a test or practice) ---------------- */
+var spPending = [], spResults = [], spLast = 0, spTimer = 0, spCur = null, spAns = [];
+var SP_SAFE = new Set(['view-home', 'view-my-report', 'view-attendance', 'view-messages', 'view-profile', 'view-exam-history', 'view-feedback', 'view-poll-results', 'view-password']);
+function spStop(){ if (spTimer){ clearInterval(spTimer); spTimer = 0; } spPending = []; spResults = []; spLast = 0; spHide(); }
+function spHide(){ const g = document.getElementById('poll-gate'); if (g) g.style.display = 'none'; }
+async function spCheck(force){
+  if (!session) return;
+  if (!spTimer) spTimer = setInterval(() => { if (session && !document.hidden && SP_SAFE.has(currentViewId)) spCheck(false); }, 60000);
+  if (!force && Date.now() - spLast < 45000){ spMaybeShow(); return; }
+  spLast = Date.now();
+  try{
+    const r = await rpc('student_poll_status', { p_mobile: session.mobile, p_password: session.password });
+    if (!r || !r.ok) return;
+    spPending = r.pending || []; spResults = r.results || [];
+  }catch(_e){ return; }
+  const card = document.getElementById('menu-poll-results');
+  if (card) card.style.display = spResults.length ? '' : 'none';
+  spMaybeShow();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && session && SP_SAFE.has(currentViewId)) spCheck(false); });
+function spMaybeShow(){
+  const gate = document.getElementById('poll-gate');
+  if (!session || !spPending.length || !SP_SAFE.has(currentViewId)) { spHide(); return; }
+  if (document.getElementById('email-gate').style.display === 'flex') return;          // email first
+  if (gate.style.display === 'flex' && spCur && spPending.some(p => p.id === spCur.id)) return;   // already showing
+  spCur = spPending[0]; spAns = spCur.questions.map(q => q.type === 'multi' ? [] : null);
+  spRender(); gate.style.display = 'flex'; gate.scrollTop = 0;
+}
+function spRender(){
+  const p = spCur, more = spPending.length - 1;
+  document.getElementById('sp-card').innerHTML = `<div class="sp-kick">📊 Poll from your institute${more > 0 ? ` · ${more} more after this` : ''}</div>
+    <div class="sp-title">${esc(p.title)}</div>
+    ${p.description ? `<div class="sp-desc">${esc(p.description)}</div>` : ''}
+    <div class="sp-anon">${p.anonymous ? '🔒 Anonymous: your teacher sees only the totals, not your name with your answer.' : 'ℹ️ Your name is recorded with your answer.'}</div>
+    ${p.questions.map((q, i) => `<div class="sp-q" data-i="${i}"><div class="sp-qt">${i + 1}. ${esc(q.text)} ${q.required ? '<span style="color:#e74c3c;">*</span>' : '<small>(optional)</small>'}</div>
+      ${q.type === 'single' || q.type === 'multi' ? q.options.map((o, k) => `<label class="sp-o"><input type="${q.type === 'single' ? 'radio' : 'checkbox'}" name="spq${i}" data-k="${k}"> <span>${esc(o)}</span></label>`).join('')
+        : q.type === 'rating' ? `<div class="sp-stars">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-star="${k}" aria-label="${k} star${k > 1 ? 's' : ''}">★</button>`).join('')}<span></span></div>`
+        : '<textarea maxlength="500" placeholder="Type here"></textarea>'}</div>`).join('')}
+    <div class="sp-err" id="sp-err"></div>
+    <div class="sp-foot">
+      <button class="btn" id="sp-submit" type="button" style="width:auto;">Submit</button>
+      ${p.mandatory ? '' : '<button class="btn btn-ghost" id="sp-later" type="button" style="width:auto;">Later</button>'}
+      <button class="sp-out" id="sp-logout" type="button">Log out</button>
+    </div>
+    ${p.mandatory ? '<div style="font-size:11.5px; color:var(--text-dim); margin-top:8px;">Please answer to continue. It takes less than a minute.</div>' : ''}`;
+}
+const SP_STAR_TXT = ['', 'Poor', 'Below average', 'Average', 'Good', 'Excellent'];
+document.getElementById('sp-card').addEventListener('change', (e) => {
+  const qEl = e.target.closest('.sp-q'); if (!qEl) return;
+  const i = +qEl.dataset.i, q = spCur.questions[i];
+  if (q.type === 'single') spAns[i] = +e.target.dataset.k;
+  else if (q.type === 'multi') spAns[i] = [...qEl.querySelectorAll('input:checked')].map(x => +x.dataset.k);
+  qEl.querySelectorAll('.sp-o').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+});
+document.getElementById('sp-card').addEventListener('input', (e) => {
+  const qEl = e.target.closest('.sp-q'); if (!qEl || e.target.tagName !== 'TEXTAREA') return;
+  spAns[+qEl.dataset.i] = e.target.value.trim() || null;
+});
+document.getElementById('sp-card').addEventListener('click', async (e) => {
+  const st = e.target.closest('button[data-star]');
+  if (st){
+    const qEl = st.closest('.sp-q'), v = +st.dataset.star;
+    spAns[+qEl.dataset.i] = v;
+    qEl.querySelectorAll('button[data-star]').forEach(b => b.classList.toggle('on', +b.dataset.star <= v));
+    qEl.querySelector('.sp-stars span').textContent = SP_STAR_TXT[v];
+    return;
+  }
+  if (e.target.id === 'sp-logout'){ if (confirm('Log out now? You will be asked this poll again next time.')) doLogout(); return; }
+  if (e.target.id === 'sp-later'){ spPending = spPending.filter(p => p.id !== spCur.id); spHide(); spMaybeShow(); return; }
+  if (e.target.id !== 'sp-submit') return;
+  const err = document.getElementById('sp-err'); err.textContent = '';
+  const miss = spCur.questions.findIndex((q, i) => q.required && (spAns[i] == null || (Array.isArray(spAns[i]) && !spAns[i].length)));
+  if (miss >= 0){ err.textContent = `Please answer question ${miss + 1}.`; document.querySelector(`.sp-q[data-i="${miss}"]`).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const btn = e.target; btn.disabled = true; btn.textContent = 'Submitting…';
+  try{
+    const r = await rpc('student_poll_answer', { p_mobile: session.mobile, p_password: session.password, p_id: spCur.id,
+      p_answers: spAns.map((a, i) => spCur.questions[i].type === 'multi' && !a.length ? null : a) });
+    if (r && (r.ok || /already answered|has closed/.test(r.error || ''))){
+      spPending = spPending.filter(p => p.id !== spCur.id); spCur = null;
+      spHide(); toast(r.ok ? '✅ Thank you! Your answer has been recorded.' : r.error, r.ok ? 'ok' : 'err');
+      spMaybeShow();
+    } else { err.textContent = (r && r.error) || 'Unable to submit. Please try again.'; btn.disabled = false; btn.textContent = 'Submit'; }
+  }catch(_e){ err.textContent = 'Connection error. Please try again.'; btn.disabled = false; btn.textContent = 'Submit'; }
+});
+
+// shared results (totals only)
+async function spOpenResults(){
+  showView('view-poll-results');
+  const el = document.getElementById('spr-list');
+  if (!spResults.length){ el.innerHTML = '<div class="mr-card" style="color:var(--text-dim);">No poll results are shared with you right now.</div>'; return; }
+  el.innerHTML = spResults.map(p => `<details class="mr-card" data-id="${p.id}"><summary style="cursor:pointer;"><span class="mr-h" style="margin:0;">${esc(p.title)}</span>
+      <span class="mr-sub">${esc(new Date(p.closed_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))}</span></summary><div class="spr-body"></div></details>`).join('');
+}
+document.getElementById('spr-list').addEventListener('toggle', async (e) => {
+  const d = e.target; if (!d.open || d.dataset.loaded) return;
+  const body = d.querySelector('.spr-body'); body.innerHTML = '<p style="color:var(--text-dim);">Loading…</p>';
+  try{
+    const r = await rpc('student_poll_result', { p_mobile: session.mobile, p_password: session.password, p_id: +d.dataset.id });
+    if (!r || !r.ok){ body.innerHTML = `<p style="color:var(--text-dim);">${esc((r && r.error) || 'Unable to load.')}</p>`; return; }
+    d.dataset.loaded = '1';
+    const mine = r.mine || [];
+    const bars = (labels, counts, base, mineIdx) => labels.map((l, k) => { const c = counts[k] || 0, pct = base ? Math.round(100 * c / base) : 0;
+      return `<div class="sp-bar ${mineIdx.includes(k) ? 'mine' : ''}"><div class="lb">${esc(l)}${mineIdx.includes(k) ? ' ✓' : ''}</div><div class="tr"><i style="width:${pct}%"></i></div><div class="v">${pct}%</div></div>`; }).join('');
+    body.innerHTML = `<div style="font-size:12px; color:var(--text-dim); margin:6px 0 4px;">${r.responses} student${r.responses === 1 ? '' : 's'} answered${mine.length ? ' · ✓ = your answer' : ''}</div>`
+      + r.results.filter(q => q.type !== 'text').map((q, n) => {
+        const my = mine[r.results.indexOf(q)];
+        if (q.type === 'rating') return `<div style="margin-top:12px;"><b style="font-size:13.5px;">${esc(q.text)}</b>
+          <div class="sp-avg">${q.avg != null ? Number(q.avg).toFixed(1) : '—'} <small>/ 5 ★ class average${my ? ` · you gave ${my} ★` : ''}</small></div></div>`;
+        const myIdx = my == null ? [] : Array.isArray(my) ? my : [my];
+        return `<div style="margin-top:12px;"><b style="font-size:13.5px;">${esc(q.text)}</b>${bars(q.options, q.counts, q.answered, myIdx)}</div>`;
+      }).join('');
+  }catch(_e){ body.innerHTML = '<p style="color:var(--text-dim);">Connection error.</p>'; }
+}, true);
+document.getElementById('menu-poll-results').addEventListener('click', spOpenResults);
 /* ---------------- MY ATTENDANCE (only when the institute has it switched on) ---------------- */
 var saInfo = null, saStream = null, saScanTimer = 0;
 const SA_ST = { P: ['Present', '#16a085'], A: ['Absent', '#e74c3c'], L: ['Leave', '#d4a000'], T: ['Late', '#8e44ad'] };
